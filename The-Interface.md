@@ -148,7 +148,7 @@ More: [Saving, opening and exporting](Saving-Opening-and-Exporting).
 | Item | What it does |
 | --- | --- |
 | **All 474 checks…** | A searchable list of every check with its type, priority, explanation and fix. See [Checks reference](Checks-Reference). The number includes checks from enabled rule packs. |
-| **Documentation** | Opens the project page on GitHub in your browser. |
+| **User guide** | Opens this user guide (the project wiki on GitHub) in your browser. |
 | **Report a problem** | Opens the GitHub issues page, where you can report a bug. |
 | **About ShoutingToad** | Version, number of checks and categories, maker, source code link and licence. |
 
