@@ -1,0 +1,1 @@
+ShoutingToad SEO Spider by N&D Co. · Free and open source under the AGPL-3.0 · [Download](https://github.com/NDcompany/ShoutingToad/releases/latest) · [Report a problem](https://github.com/NDcompany/ShoutingToad/issues)
