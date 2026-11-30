@@ -53,6 +53,7 @@ In Git Bash, an argument that starts with `/` (such as `--include "/blog/"`) is 
 | `shouting-toad compare BEFORE AFTER [OPTIONS]` | Compares two saved crawls |
 | `shouting-toad migrate OLD NEW [--out DIR]` | Proposes a redirect map from an old site's crawl to a new site's crawl |
 | `shouting-toad validate-redirects MAP.csv [OPTIONS]` | Checks that every old URL redirects straight to its new URL |
+| `shouting-toad reextract DIR --extract REGEX [--search REGEX] --out FILE.csv` | Re-runs custom extraction and search over the pages a crawl kept with `--save-html`, offline |
 | `shouting-toad checks` | Prints every check as CSV |
 | `shouting-toad rules validate PATH…` | Checks rule pack files |
 | `shouting-toad rules list PATH…` | Lists the rules in rule packs |
@@ -101,6 +102,9 @@ USAGE:
                                           Check that every old URL in MAP (old,new)
                                           301-redirects straight to its new URL;
                                           crawls the old URLs unless --crawl is given
+    shouting-toad reextract <DIR> --extract <REGEX> [--search <REGEX>] --out <FILE.csv>
+                                          Re-run --extract and --search over the pages a
+                                          crawl kept with --save-html, offline
     shouting-toad checks                  Print every check as CSV
     shouting-toad rules validate <PATH>…  Check rule pack files (or folders of them)
     shouting-toad rules list <PATH>…      List the rules in rule packs
@@ -172,7 +176,7 @@ The CSV columns are described in [Saving, opening and exporting](Saving-Opening-
 
 ### Crawl options
 
-Every option of the [Spider settings](Spider-Settings) dialog has a flag, except **Follow nofollow links** and **Custom search & extraction**, which are desktop-only. The command line always starts from the defaults; it does not read the settings you made in the app.
+Every option of the [Spider settings](Spider-Settings) dialog has a flag, except **Follow nofollow links**, which is desktop-only. The command line always starts from the defaults; it does not read the settings you made in the app.
 
 | Option | Default | What it does |
 |---|---|---|
@@ -185,6 +189,10 @@ Every option of the [Spider settings](Spider-Settings) dialog has a flag, except
 | `--user-agent <UA>` | ShoutingToad's own | Custom user agent (quote it: it contains spaces) |
 | `--include <REGEX>` | none | Only crawl internal URLs matching the regular expression |
 | `--exclude <REGEX>` | none | Skip internal URLs matching the regular expression |
+| `--search <REGEX>` | none | Count the matches of the regular expression in each page's HTML source (the **Custom Search Hits** column of `internal.csv`) |
+| `--extract <REGEX>` | none | Keep each match (its first group, if it has one) from each page's HTML source, up to 50 a page, joined with ` \| ` in the **Custom Extraction** column of `internal.csv` |
+| `--save-html <DIR>` | off | Keep every fetched HTML page in DIR, gzip-compressed, for [reextract](#reextract). See [Keeping the HTML](#keeping-the-html) |
+| `--save-html-max-kb <N>` | 5120 | With `--save-html`: do not keep pages larger than N KB (decompressed) |
 | `--subdomains` | off | Treat subdomains as internal |
 | `--ignore-robots` | off | Do not obey robots.txt |
 | `--no-external` | off | Do not check external links |
@@ -349,6 +357,52 @@ Redirect map: 0 OK, 3 with problems (details in val2edirect_validation.csv)
   https://books.toscrape.com/ -> http://127.0.0.1:8765/: not redirected (200)
   ...
 ```
+
+## Keeping the HTML
+
+`--save-html DIR` (with `crawl` or `list`) keeps the HTML of every page the crawl fetched, so you can look for new things in it later without crawling again. Each page is stored as the server sent it (decompressed, before any JavaScript rendering), gzip-compressed, one file per page, named after the SHA-256 of its URL: `DIR/d1/d142438e…html.gz`. `DIR/index.csv` gets one row per page as it is saved:
+
+| Column | Contents |
+|---|---|
+| `url` | The URL the crawl started from: the URL in your list (or the link) when it redirected, otherwise the page itself |
+| `final_url` | The URL whose HTML this is |
+| `status` | HTTP status (200, or a 4xx/5xx error page) |
+| `content_type` | The `Content-Type` header |
+| `fetched_at` | When it was fetched, in UTC |
+| `bytes` | Size of the HTML (decompressed) |
+| `sha256` | SHA-256 of the HTML, to spot identical pages |
+| `file` | The file, relative to DIR |
+
+Only HTML pages are kept: not redirects, images, CSS, JavaScript, robots.txt or sitemaps, and never URLs that robots.txt blocks (they are not fetched). Pages over `--save-html-max-kb` (default 5120 KB) are skipped. A second crawl into the same folder adds to it; a page fetched again replaces its file.
+
+```console
+$ shouting-toad crawl https://books.toscrape.com/ --max-urls 20 --threads 2 --delay 500 --no-resources --no-external --no-ai-bots --save-html books-html --out bh --quiet
+Crawled 21 URLs in 20.0s (1 URLs/s). Health score: 72/100
+...
+$ head -2 books-html/index.csv
+url,final_url,status,content_type,fetched_at,bytes,sha256,file
+https://books.toscrape.com/,https://books.toscrape.com/,200,text/html,2026-11-30T20:35:13Z,51294,9fdd63da…,d1/d142438e….html.gz
+```
+
+The 20 pages of this run take 51 KB each as HTML and 4.7 KB each kept. Real sites vary more: 341 small business homepages took 200 KB each as HTML on average and 38 KB each kept (median 16 KB), about 4 GB per 100,000 pages.
+
+## reextract
+
+```text
+shouting-toad reextract <DIR> --extract <REGEX> [--search <REGEX>] --out <FILE.csv>
+```
+
+Runs `--extract` and `--search` over the pages a crawl kept with `--save-html`, offline, exactly as the crawl would have (same text decoding, same 50-match limit), and writes one row per page: `url,final_url,status,fetched_at,search_hits,extract_count,extract` (matches joined with ` | `). Give `--extract`, `--search` or both. It uses every CPU core.
+
+```console
+$ shouting-toad reextract books-html --extract '<p class="price_color">([^<]+)</p>' --search 'star-rating' --out prices.csv
+20 pages re-extracted to prices.csv
+$ head -2 prices.csv
+url,final_url,status,fetched_at,search_hits,extract_count,extract
+https://books.toscrape.com/,https://books.toscrape.com/,200,2026-11-30T20:35:13Z,20,20,£51.77 | £53.74 | £50.10 | £47.82 | …
+```
+
+A missing or unreadable page file is reported and skipped.
 
 ## checks
 
