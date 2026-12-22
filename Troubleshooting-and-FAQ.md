@@ -16,7 +16,7 @@ Most fixes below involve **Configuration → Spider settings…**. For reference
 
 **Why:** many sites sit behind a firewall, CDN or bot protection (Cloudflare, Akamai, Imperva, DataDome and others). These services block or challenge clients that look automated or send many requests quickly. ShoutingToad identifies itself honestly: its default user agent is `Mozilla/5.0 (compatible; ShoutingToad/1.0.0; +https://github.com/NDcompany/ShoutingToad)`.
 
-**What the app already does with 429:** when the server answers **429**, ShoutingToad backs off and retries that URL up to two more times. It reads the `Retry-After` header, either as a number of seconds or as an HTTP date (no header, or one it can't read, means 5 seconds), limited to between 1 and 30 seconds, and pauses **the whole crawl** (all threads) for that long, not just one request. If the URL still answers 429 after the retries, it is recorded with status 429.
+**What the app already does with 429:** when the server answers **429**, ShoutingToad backs off and retries that URL up to two more times. It reads the `Retry-After` header, either as a number of seconds or as an HTTP date (no header, or one it can't read, means 5 seconds), up to 300 seconds, and pauses requests to **that host** for that long; other hosts carry on. URLs that still answer 429 are tried again at the end of the crawl. Any that never get through are listed under *Rate Limited, Not Checked*: they are not counted as broken. On the command line, `--max-retry-after` changes the 300 seconds and `--no-retry-pass` skips the last try.
 
 **What you can do:**
 

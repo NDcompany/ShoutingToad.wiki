@@ -1,4 +1,4 @@
-Rule packs add extra checks to ShoutingToad on top of the 474 built-in ones. A pack is a small text file (TOML) with checks for a platform (Shopify, WordPress), a kind of site (local business, online shop) or your agency's own house rules. Once a pack is loaded, its findings appear exactly like built-in checks: in the [Issues panel](Issues-Panel), the [URL inspector](URL-Inspector), the [HTML audit report](HTML-Audit-Report), every CSV export, the [health score](Overview-Dashboard), and the command line's `--fail-on` and `--fail-on-check` gates.
+Rule packs add extra checks to ShoutingToad on top of the 476 built-in ones. A pack is a small text file (TOML) with checks for a platform (Shopify, WordPress), a kind of site (local business, online shop) or your agency's own house rules. Once a pack is loaded, its findings appear exactly like built-in checks: in the [Issues panel](Issues-Panel), the [URL inspector](URL-Inspector), the [HTML audit report](HTML-Audit-Report), every CSV export, the [health score](Overview-Dashboard), and the command line's `--fail-on` and `--fail-on-check` gates.
 
 ShoutingToad ships with four starter packs (42 rules). This page explains how to use packs; [Writing rule packs](Writing-Rule-Packs) explains how to write your own.
 
@@ -73,7 +73,7 @@ Rule findings are mixed in with the built-in checks everywhere:
 - In the **Issues panel**, a rule appears under its category. A rule can use a built-in category (for example *Structured Data*) or create a new one (for example *Local SEO*, which shows up as a new group at the end of the list).
 - Click a rule to list its URLs. The banner above the URL table shows the rule's type, priority, name, description and **How to fix**, exactly like a built-in check.
 - The URL inspector's **Issues** tab lists rule findings for the selected URL.
-- The status bar counts them: here **516 checks** (474 built-in + 42 from the four packs).
+- The status bar counts them: here **516 checks** (476 built-in + 42 from the four packs).
 
 ![A Local SEO rule selected in the Issues panel, with its description and fix above the URL table](images/rule-packs-05-rule-in-issues-panel.png)
 

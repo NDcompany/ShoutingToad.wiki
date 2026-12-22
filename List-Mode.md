@@ -57,7 +57,7 @@ From the command line, list mode can also read [archived pages](Archived-Pages) 
 
    If no line at all is a valid URL, the audit does not start and the status bar shows "None of the lines is a valid URL".
 
-5. When it finishes, the status bar shows "Crawl finished: … URLs audited against 474 checks", and the [Overview dashboard](Overview-Dashboard), [Issues panel](Issues-Panel) and [URL table](URL-Table) work as usual.
+5. When it finishes, the status bar shows "Crawl finished: … URLs audited against 476 checks", and the [Overview dashboard](Overview-Dashboard), [Issues panel](Issues-Panel) and [URL table](URL-Table) work as usual.
 
    ![The URL table after a list audit](images/list-mode-04-results-table.png)
 
@@ -97,7 +97,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 5 URLs in 1.8s (3 URLs/s). Health score: 77/100
 Audit took 0.0s, writing reports took 0.1s
-2 issues, 11 warnings, 20 opportunities (474 checks run)
+2 issues, 11 warnings, 20 opportunities (476 checks run)
   [Issue       High  ] Security: Mixed Content                                      3 URLs
   [Issue       High  ] Response Codes: Internal 404 Not Found                       1 URLs
   [Warning     Medium] Canonicals: Missing                                          3 URLs

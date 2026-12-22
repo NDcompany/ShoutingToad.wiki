@@ -50,7 +50,7 @@ The screenshots below are from the report of the demo crawl of `https://books.to
 
 One row for each of the 30 check categories. **Checks** is how many checks the category contains; **Issues**, **Warnings** and **Opportunities** are how many of them were triggered. A category full of zeros is clean. Use this table to see at a glance where the problems are: in the demo crawl, Security (2 issues, 5 warnings, 2 opportunities) stands out.
 
-The line above the table says how many checks were run ("474 checks were run across 30 categories"). With [rule packs](Rule-Packs) turned on, their rules are counted too.
+The line above the table says how many checks were run ("476 checks were run across 30 categories"). With [rule packs](Rule-Packs) turned on, their rules are counted too.
 
 ### AI search readiness
 

@@ -1,4 +1,4 @@
-ShoutingToad is a desktop app and a command-line tool in one program. Run it without arguments and the window opens; run it with a command such as `crawl` and it works headless in the terminal: it crawls, audits with all 474 checks and writes the reports to a folder. Use the command line for scheduled audits, CI pipelines ([CI and GitHub Actions](CI-and-GitHub-Actions)), servers without a screen and scripts.
+ShoutingToad is a desktop app and a command-line tool in one program. Run it without arguments and the window opens; run it with a command such as `crawl` and it works headless in the terminal: it crawls, audits with all 476 checks and writes the reports to a folder. Use the command line for scheduled audits, CI pipelines ([CI and GitHub Actions](CI-and-GitHub-Actions)), servers without a screen and scripts.
 
 All examples on this page are real runs against `https://books.toscrape.com/`, a public practice site made for crawler testing, and the demo crawl files. Long outputs are trimmed with `...` and long folder paths are shortened.
 
@@ -136,7 +136,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 51 URLs in 14.7s (3 URLs/s). Health score: 73/100
 Audit took 0.0s, writing reports took 0.1s
-4 issues, 14 warnings, 22 opportunities (474 checks run)
+4 issues, 14 warnings, 22 opportunities (476 checks run)
   [Issue       High  ] Security: Mixed Content                                     50 URLs
   [Issue       High  ] Content: Exact Duplicate                                     2 URLs
   [Issue       High  ] Security: HTTP Version Not Redirected to HTTPS               1 URLs
@@ -270,7 +270,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 5 URLs in 1.8s (3 URLs/s). Health score: 77/100
 Audit took 0.0s, writing reports took 0.1s
-2 issues, 11 warnings, 20 opportunities (474 checks run)
+2 issues, 11 warnings, 20 opportunities (476 checks run)
   [Issue       High  ] Security: Mixed Content                                      3 URLs
   [Issue       High  ] Response Codes: Internal 404 Not Found                       1 URLs
   ...
@@ -418,7 +418,7 @@ A missing or unreadable page file is reported and skipped.
 
 ## checks
 
-Prints the full check catalogue as CSV (columns `Issue ID, Category, Issue, Type, Priority, Description, How To Fix`): 474 checks plus the header line. Save it to a file to look up IDs for `--fail-on-check`:
+Prints the full check catalogue as CSV (columns `Issue ID, Category, Issue, Type, Priority, Description, How To Fix`): 476 checks plus the header line. Save it to a file to look up IDs for `--fail-on-check`:
 
 ```console
 $ shouting-toad checks > checks.csv
@@ -562,11 +562,11 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 26 URLs in 5.5s (5 URLs/s). Health score: 72/100
 Audit took 0.0s, writing reports took 0.1s
-4 issues, 14 warnings, 21 opportunities (484 checks run)
+4 issues, 14 warnings, 21 opportunities (486 checks run)
 ...
 ```
 
-474 built-in checks plus 10 rules gives 484 checks. Pass `--rules` several times, or a folder, to load more packs. An invalid pack stops the run with exit code 1 before anything is crawled. Rule IDs work with `--fail-on-check`.
+476 built-in checks plus 10 rules gives 486 checks. Pass `--rules` several times, or a folder, to load more packs. An invalid pack stops the run with exit code 1 before anything is crawled. Rule IDs work with `--fail-on-check`.
 
 ### Schedule a weekly audit
 

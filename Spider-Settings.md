@@ -31,7 +31,7 @@ The number fields are drag fields: drag left or right with the mouse to change t
 | 1 | **Max URLs** | 100000 | 1 to 5,000,000 | `--max-urls N` | Stops queueing new URLs once this many have been discovered. Every URL counts: pages, images, CSS, JavaScript and external links. robots.txt and sitemap files do not count. |
 | 2 | **Max crawl depth** | 10 | 0 to 100 | `--max-depth N` | How many clicks away from the start URL the crawler follows links. The start URL is depth 0, pages it links to are depth 1, and so on. Links on a page at the maximum depth are not followed. With 0, only the start URL is crawled (plus its images, CSS and JavaScript if resources are checked). |
 | 3 | **Threads** | 6 | 1 to 64 | `--threads N` | How many requests run at the same time. More threads crawl faster but put more load on the server. |
-| 4 | **Delay between requests (ms)** | 0 | 0 to 60,000 | `--delay MS` | The minimum gap between the start of two requests, across all threads together. 500 ms means at most two requests per second, however many threads you use. |
+| 4 | **Delay between requests (ms)** | 0 | 0 to 60,000 | `--delay MS` | The minimum gap between the start of two requests to the same host, across all threads together. 500 ms means at most two requests per second to one host, however many threads you use. |
 | 5 | **Request timeout (s)** | 20 | 1 to 300 | `--timeout SECS` | How long to wait for one response before giving up. The connection itself has to open within this time or 15 seconds, whichever is shorter. URLs that time out are reported as "No Response". |
 
 ### What the limits mean for your audit
@@ -57,7 +57,7 @@ The status bar at the bottom shows the live speed (URLs per second) and the numb
 
 Good to know:
 
-- If the server answers **429 Too Many Requests**, ShoutingToad backs off automatically: it waits for the time in the server's `Retry-After` header (given in seconds or as a date; kept between 1 and 30 seconds, 5 if the header is missing), pauses all threads for that time and retries the URL up to two more times.
+- If the server answers **429 Too Many Requests**, ShoutingToad backs off automatically: it waits for the time in the server's `Retry-After` header (given in seconds or as a date; at most 300 seconds, 5 if the header is missing), pauses requests to that host only, and retries the URL up to two more times. URLs that still answer 429 are tried again at the end of the crawl.
 - A `Crawl-delay` line in robots.txt is **not** applied automatically. The audit reports it ("Crawl-Delay Set"), and you can copy its value into **Delay between requests** yourself (it is in seconds; the field is in milliseconds).
 - The delay also applies to the AI crawler test and to JavaScript rendering, so polite settings make those slower too.
 
