@@ -25,6 +25,8 @@
 
 Every other setting in [Spider settings](Spider-Settings) applies: threads, delay, timeout, user agent, robots.txt, rendering, custom search and extraction. Include and exclude patterns have no effect, because there are no discovered links to filter.
 
+From the command line, list mode can also read [archived pages](Archived-Pages) and [very long lists](Crawling-Many-Sites).
+
 ## Auditing a list of URLs
 
 1. Click **Mode** in the menu bar, then **List: audit a list of URLs…**. On the welcome screen you can also click **Audit a list of URLs…**.

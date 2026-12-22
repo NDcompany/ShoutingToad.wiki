@@ -20,6 +20,7 @@
 - [HTML audit report](HTML-Audit-Report)
 - [Accessibility report](Accessibility-and-WCAG-Report)
 - [Command line](Command-Line)
+- [Crawling many sites](Crawling-Many-Sites)
 - [CI and GitHub Actions](CI-and-GitHub-Actions)
 
 **Advanced analysis**
@@ -30,6 +31,7 @@
 - [Internal link finder](Internal-Link-Finder)
 - [Comparing crawls](Comparing-Crawls)
 - [Site migration](Site-Migration)
+- [Archived pages](Archived-Pages)
 
 **Extending and reference**
 - [Rule packs](Rule-Packs)

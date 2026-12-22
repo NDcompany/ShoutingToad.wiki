@@ -22,7 +22,7 @@ In Command Prompt and PowerShell, just type `shouting-toad …` (with the folder
 
 ```console
 PS> shouting-toad --version
-shouting-toad 1.0.0
+shouting-toad 1.1.1
 PS> shouting-toad crawl
 error: crawl needs a URL
 PS> $LASTEXITCODE
@@ -54,11 +54,15 @@ In Git Bash, an argument that starts with `/` (such as `--include "/blog/"`) is 
 | `shouting-toad migrate OLD NEW [--out DIR]` | Proposes a redirect map from an old site's crawl to a new site's crawl |
 | `shouting-toad validate-redirects MAP.csv [OPTIONS]` | Checks that every old URL redirects straight to its new URL |
 | `shouting-toad reextract DIR --extract REGEX [--search REGEX] --out FILE.csv` | Re-runs custom extraction and search over the pages a crawl kept with `--save-html`, offline |
+| `shouting-toad sample FILE [OPTIONS]` | Picks a repeatable sample of rows from a crawl or CSV, and can fetch each URL again |
+| `shouting-toad scan URL [--json]` | Takes a quick look at one site without writing report files |
+| `shouting-toad export-bundles CRAWL --out DIR` | Writes one compact JSON file per page of a saved crawl |
+| `shouting-toad wayback list\|history\|download\|relink` | Works with [archived pages](Archived-Pages) |
 | `shouting-toad checks` | Prints every check as CSV |
 | `shouting-toad rules validate PATH…` | Checks rule pack files |
 | `shouting-toad rules list PATH…` | Lists the rules in rule packs |
 | `shouting-toad --version` (or `-V`) | Prints the version |
-| `shouting-toad --help` (or `-h`, `help`) | Prints the help text |
+| `shouting-toad --help` (or `-h`, `help`) | Prints the help text; add it after a command for that command's options |
 
 ## Exit codes
 
@@ -67,6 +71,8 @@ In Git Bash, an argument that starts with `/` (such as `--include "/blog/"`) is 
 | 0 | Success |
 | 1 | Error: unknown command or option, missing or invalid value, unreadable file, invalid rule pack, output folder not writable |
 | 2 | A quality gate was reached: `--fail-on`, `--fail-on-check` or `--fail-on-new` found what you asked it to fail on, or `validate-redirects` found a wrong redirect |
+| 3 | Too many URLs failed on your side (local network or DNS); see `--max-local-errors` |
+| 4 | archive.org asked us to stop; run the command again later |
 
 Errors are printed on the error output, starting with `error:`:
 
@@ -85,7 +91,7 @@ error: --fail-on-new needs --baseline <previous.shoutingtoad>
 
 ```console
 $ shouting-toad --version
-shouting-toad 1.0.0
+shouting-toad 1.1.1
 $ shouting-toad --help
 ShoutingToad SEO Spider: crawls a website and audits it for over 300 SEO and UX issues.
 
@@ -170,6 +176,12 @@ Every `crawl` and `list` run writes these files into the output folder (created 
 | `redirects.csv` | Every redirecting URL with its chain |
 | `ai_bots.csv` | The AI crawler test: one row per crawler and tested page (header only when the test did not run) |
 | `accessibility.html`, `accessibility.csv` | The [accessibility report](Accessibility-and-WCAG-Report) |
+| `robots.csv` | Every host's robots.txt: status, rules for our user agent, sitemaps |
+| `hosts.csv` | One row per host: pages tried and OK, errors, bot checks, TLS certificate |
+| `tech.csv` | Technologies found on each page |
+| `schema.csv` | Business details from the JSON-LD on each page |
+| `retry_pass.csv` | URLs that were tried again, when there were any |
+| `run.json` | The version, command, settings and timings of the run |
 | `crawl.shoutingtoad` | The whole crawl; open it in the app (`shouting-toad open run1/crawl.shoutingtoad`) |
 
 The CSV columns are described in [Saving, opening and exporting](Saving-Opening-and-Exporting). With `--baseline`, `--summary-md` or `--badge`, more files are written (see [Quality gates](#quality-gates-for-ci)).
