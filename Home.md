@@ -1,6 +1,6 @@
 **The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more.**
 
-It is free and open source (AGPL-3.0), made by N&D Co., and runs on Windows, macOS and Linux. Point it at a website and it visits every page the way a search engine would. It then checks each page against **476 built-in checks in 30 categories**: broken links, redirects, titles, descriptions, headings, canonicals, hreflang, structured data, security headers, performance, accessibility, AI search readiness and more. Every finding tells you what is wrong, why it matters and how to fix it.
+It is free and open source (AGPL-3.0), made by N&D Co., and runs on Windows, macOS and Linux. Point it at a website and it visits every page the way a search engine would. It then checks each page against **477 built-in checks in 30 categories**: broken links, redirects, titles, descriptions, headings, canonicals, hreflang, structured data, security headers, performance, accessibility, AI search readiness and more. Every finding tells you what is wrong, why it matters and how to fix it.
 
 [![ShoutingToad main window with a crawl of books.toscrape.com loaded](images/home-01-main-window.png)](images/home-01-main-window.png)
 
@@ -53,7 +53,7 @@ This wiki is the complete user guide. It covers every menu, dialog, option and c
 |---|---|
 | [Rule packs](Rule-Packs) | Add extra checks for Shopify, WordPress, local SEO and e-commerce |
 | [Writing rule packs](Writing-Rule-Packs) | Write your own checks in a simple text format, no coding needed |
-| [Checks reference](Checks-Reference) | All 476 built-in checks with what they mean and how to fix them |
+| [Checks reference](Checks-Reference) | All 477 built-in checks with what they mean and how to fix them |
 | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) | Answers to common problems |
 
 ## Why ShoutingToad

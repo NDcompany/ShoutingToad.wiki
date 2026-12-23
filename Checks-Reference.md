@@ -1,4 +1,4 @@
-This page lists **every one of the 476 built-in checks** in ShoutingToad SEO Spider: what each one means and how to fix it. The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more; this is the full list behind that promise, in 30 categories.
+This page lists **every one of the 477 built-in checks** in ShoutingToad SEO Spider: what each one means and how to fix it. The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more; this is the full list behind that promise, in 30 categories.
 
 The tables below are generated from the app itself (`shouting-toad checks`), so names, types, priorities, descriptions and fixes are exactly what you see in the app, the reports and the CSV exports.
 
@@ -45,11 +45,11 @@ response.internal_blocked_robots,Response Codes,Internal Blocked by Robots.txt,W
 
 You don't need this page open to look up a check: the app has the same list built in.
 
-1. Click **Help → All 476 checks…** (or **Browse all checks…** on the welcome screen when no crawl is open).
+1. Click **Help → All 477 checks…** (or **Browse all checks…** on the welcome screen when no crawl is open).
 
    ![The Help menu with "All 474 checks…" highlighted](images/checks-reference-01-help-menu.png)
 
-2. The **All 476 checks** window opens.
+2. The **All 477 checks** window opens.
 
    ![The All checks dialog](images/checks-reference-02-all-checks-dialog.png)
 
@@ -81,11 +81,11 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Category index
 
-476 checks in 30 categories: 149 Issues, 225 Warnings, 102 Opportunities.
+477 checks in 30 categories: 149 Issues, 226 Warnings, 102 Opportunities.
 
 | Category | Checks | Issues | Warnings | Opportunities |
 | --- | ---: | ---: | ---: | ---: |
-| [Response Codes](#response-codes) | 58 | 18 | 40 | 0 |
+| [Response Codes](#response-codes) | 59 | 18 | 41 | 0 |
 | [Redirects](#redirects) | 13 | 8 | 5 | 0 |
 | [Security](#security) | 25 | 5 | 17 | 3 |
 | [URL](#url) | 19 | 0 | 15 | 4 |
@@ -118,7 +118,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Response Codes
 
-58 checks.  
+59 checks.  
 
 | Check | Type | Priority | What it means | How to fix |
 | --- | --- | --- | --- | --- |
@@ -126,6 +126,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 | **Internal Blocked Resource**<br>`response.internal_blocked_resource` | Warning | Medium | Images, CSS or JavaScript files disallowed by robots.txt. Search engines cannot render the page the way visitors see it. | Allow crawling of CSS, JavaScript and image paths in robots.txt. |
 | **Rate Limited, Not Checked**<br>`response.rate_limited_not_checked` | Warning | Medium | The server kept answering 429 Too Many Requests, even after waiting for its Retry-After and a retry pass at the end. These URLs were not checked; they are not broken. | Crawl again later or more slowly (--delay, fewer --threads), or ask the site owner to allow the crawler. |
 | **Blocked by a Bot Check**<br>`response.bot_check` | Warning | Medium | A bot protection service (for example a Cloudflare challenge or Shopify's "Verifying your connection" page) answered instead of the page. Visitors usually get through; crawlers do not. ShoutingToad never tries to get past it, so these URLs were not checked. | Ask the site owner to allow the ShoutingToad user agent, or for a Shopify store use the Shopify Admin API with the owner's consent. |
+| **Failed on Our Side, Not Checked**<br>`response.local_failure_not_checked` | Warning | Medium | The computer running the crawl could not send the request or look up the host name, even after a second try at the end. These URLs were not checked; they are not reported as broken. | Check the internet connection and DNS of the computer running ShoutingToad, then crawl again. If only one host keeps failing, its own name servers may be at fault. |
 | **Internal No Response: Timeout**<br>`response.internal_no_response_timeout` | Issue | High | The server did not respond within the timeout. | Check the server is up and reachable, and that DNS and certificates are valid. |
 | **Internal No Response: Connection Failed**<br>`response.internal_no_response_connect` | Issue | High | The host could not be reached (DNS failure, refused connection or network error). | Check the server is up and reachable, and that DNS and certificates are valid. |
 | **Internal No Response: SSL/TLS Error**<br>`response.internal_no_response_tls` | Issue | High | The secure connection failed, often because of an invalid, expired or mismatched certificate. | Check the server is up and reachable, and that DNS and certificates are valid. |

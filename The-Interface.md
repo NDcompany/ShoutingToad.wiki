@@ -147,7 +147,7 @@ More: [Saving, opening and exporting](Saving-Opening-and-Exporting).
 
 | Item | What it does |
 | --- | --- |
-| **All 476 checks…** | A searchable list of every check with its type, priority, explanation and fix. See [Checks reference](Checks-Reference). The number includes checks from enabled rule packs. |
+| **All 477 checks…** | A searchable list of every check with its type, priority, explanation and fix. See [Checks reference](Checks-Reference). The number includes checks from enabled rule packs. |
 | **User guide** | Opens this user guide (the project wiki on GitHub) in your browser. |
 | **Report a problem** | Opens the GitHub issues page, where you can report a bug. |
 | **About ShoutingToad** | Version, number of checks and categories, maker, source code link and licence. |
@@ -168,7 +168,7 @@ The bar along the bottom of the window shows what ShoutingToad is doing. During 
 | 4 | **N URLs/s** | Average speed since the crawl started (only while crawling or paused). |
 | 5 | **N threads** | How many requests run in parallel (the **Threads** setting). |
 | 6 | **hh:mm:ss** | Elapsed crawl time. |
-| 7 | **476 checks** | Number of checks the crawl is audited against (built-in plus enabled rule packs). |
+| 7 | **477 checks** | Number of checks the crawl is audited against (built-in plus enabled rule packs). |
 
 ### Messages (toasts)
 
@@ -178,7 +178,7 @@ Short messages appear at the right end of the status bar for about six seconds. 
 
 ![A red error message for an invalid URL](images/the-interface-12-error-toast.png)
 
-Examples you will see: *"Crawl finished: N URLs audited against 476 checks"*, *"Crawl stopped: N URLs audited against 476 checks"* (after **Stop**), *"Saved crawl to …"*, *"Exported 11 files to …"*, *"Opened … (N URLs)"*, and errors such as an invalid URL or a file that could not be saved.
+Examples you will see: *"Crawl finished: N URLs audited against 477 checks"*, *"Crawl stopped: N URLs audited against 477 checks"* (after **Stop**), *"Saved crawl to …"*, *"Exported 11 files to …"*, *"Opened … (N URLs)"*, and errors such as an invalid URL or a file that could not be saved.
 
 Notes from the crawler are shown the same way while a crawl runs: problems reading robots.txt or a sitemap, *"Rendering JavaScript with …"* when [JavaScript rendering](JavaScript-Rendering) starts, and a browser that could not be found or failed to start. Messages that report an error, a failure or a refusal are red; the others are green.
 

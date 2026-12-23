@@ -1,4 +1,4 @@
-ShoutingToad is a desktop app and a command-line tool in one program. Run it without arguments and the window opens; run it with a command such as `crawl` and it works headless in the terminal: it crawls, audits with all 476 checks and writes the reports to a folder. Use the command line for scheduled audits, CI pipelines ([CI and GitHub Actions](CI-and-GitHub-Actions)), servers without a screen and scripts.
+ShoutingToad is a desktop app and a command-line tool in one program. Run it without arguments and the window opens; run it with a command such as `crawl` and it works headless in the terminal: it crawls, audits with all 477 checks and writes the reports to a folder. Use the command line for scheduled audits, CI pipelines ([CI and GitHub Actions](CI-and-GitHub-Actions)), servers without a screen and scripts.
 
 All examples on this page are real runs against `https://books.toscrape.com/`, a public practice site made for crawler testing, and the demo crawl files. Long outputs are trimmed with `...` and long folder paths are shortened.
 
@@ -22,7 +22,7 @@ In Command Prompt and PowerShell, just type `shouting-toad …` (with the folder
 
 ```console
 PS> shouting-toad --version
-shouting-toad 1.1.1
+shouting-toad 1.2.0
 PS> shouting-toad crawl
 error: crawl needs a URL
 PS> $LASTEXITCODE
@@ -57,6 +57,7 @@ In Git Bash, an argument that starts with `/` (such as `--include "/blog/"`) is 
 | `shouting-toad sample FILE [OPTIONS]` | Picks a repeatable sample of rows from a crawl or CSV, and can fetch each URL again |
 | `shouting-toad scan URL [--json]` | Takes a quick look at one site without writing report files |
 | `shouting-toad export-bundles CRAWL --out DIR` | Writes one compact JSON file per page of a saved crawl |
+| `shouting-toad page-data CRAWL --gsc Pages.csv` | Joins page exports from Search Console, GA4 and Bing to a saved crawl |
 | `shouting-toad wayback list\|history\|download\|relink` | Works with [archived pages](Archived-Pages) |
 | `shouting-toad checks` | Prints every check as CSV |
 | `shouting-toad rules validate PATH…` | Checks rule pack files |
@@ -91,7 +92,7 @@ error: --fail-on-new needs --baseline <previous.shoutingtoad>
 
 ```console
 $ shouting-toad --version
-shouting-toad 1.1.1
+shouting-toad 1.2.0
 $ shouting-toad --help
 ShoutingToad SEO Spider: crawls a website and audits it for over 300 SEO and UX issues.
 
@@ -136,7 +137,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 51 URLs in 14.7s (3 URLs/s). Health score: 73/100
 Audit took 0.0s, writing reports took 0.1s
-4 issues, 14 warnings, 22 opportunities (476 checks run)
+4 issues, 14 warnings, 22 opportunities (477 checks run)
   [Issue       High  ] Security: Mixed Content                                     50 URLs
   [Issue       High  ] Content: Exact Duplicate                                     2 URLs
   [Issue       High  ] Security: HTTP Version Not Redirected to HTTPS               1 URLs
@@ -270,7 +271,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 5 URLs in 1.8s (3 URLs/s). Health score: 77/100
 Audit took 0.0s, writing reports took 0.1s
-2 issues, 11 warnings, 20 opportunities (476 checks run)
+2 issues, 11 warnings, 20 opportunities (477 checks run)
   [Issue       High  ] Security: Mixed Content                                      3 URLs
   [Issue       High  ] Response Codes: Internal 404 Not Found                       1 URLs
   ...
@@ -416,9 +417,30 @@ https://books.toscrape.com/,https://books.toscrape.com/,200,2026-11-30T20:35:13Z
 
 A missing or unreadable page file is reported and skipped.
 
+## page-data
+
+Shows which pages with traffic have problems. It joins page exports from Google Search Console, Google Analytics 4 and Bing Webmaster Tools to a crawl you already saved. It only reads the files: no account, no API key, nothing is sent anywhere.
+
+```text
+shouting-toad page-data report/crawl.shoutingtoad --gsc Pages.csv --ga4 ga4.csv --out page-data.csv
+```
+
+| Option | File |
+|---|---|
+| `--gsc FILE` | Search Console: **Performance → Export → Download CSV**, then `Pages.csv` from the zip |
+| `--ga4 FILE` | A GA4 report exported as CSV, with a page or landing page column and sessions (or views) |
+| `--bing FILE` | The page report of Bing Webmaster Tools, with clicks and impressions |
+| `--out FILE` | Where to write the result. Without it, the rows go to the screen |
+
+Give at least one export. The result has one row per page, most clicks first: the URL, whether it is in the crawl, status, indexability, the number of high, medium and low priority Issues, the top three issues, clicks, impressions, CTR, position, sessions, Bing clicks and Bing impressions.
+
+- **In Crawl = no** means a page gets traffic but the crawl did not find it: an orphan page, a removed page, or one outside the crawl's limits.
+- Indexable pages without any data are listed at the end, with empty numbers.
+- An address that differs only in `http`, `www.` or a final slash counts as the same page.
+
 ## checks
 
-Prints the full check catalogue as CSV (columns `Issue ID, Category, Issue, Type, Priority, Description, How To Fix`): 476 checks plus the header line. Save it to a file to look up IDs for `--fail-on-check`:
+Prints the full check catalogue as CSV (columns `Issue ID, Category, Issue, Type, Priority, Description, How To Fix`): 477 checks plus the header line. Save it to a file to look up IDs for `--fail-on-check`:
 
 ```console
 $ shouting-toad checks > checks.csv
@@ -566,7 +588,7 @@ Audit took 0.0s, writing reports took 0.1s
 ...
 ```
 
-476 built-in checks plus 10 rules gives 486 checks. Pass `--rules` several times, or a folder, to load more packs. An invalid pack stops the run with exit code 1 before anything is crawled. Rule IDs work with `--fail-on-check`.
+477 built-in checks plus 10 rules gives 486 checks. Pass `--rules` several times, or a folder, to load more packs. An invalid pack stops the run with exit code 1 before anything is crawled. Rule IDs work with `--fail-on-check`.
 
 ### Schedule a weekly audit
 
