@@ -80,6 +80,8 @@ Microsoft Edge comes with Windows 10 and 11, so on most Windows computers render
 | `--render` | Render pages with the Chrome or Edge installed on this computer. |
 | `--chrome <PATH>` | Use this browser executable. Also turns rendering on, so you do not need `--render` as well. |
 | `--render-tabs <N>` | Browser tabs rendering at once (default 4, allowed 1-16, never more than `--threads`). |
+| `--phone` | Also check every page on a phone screen. Turns rendering on. |
+| `--screenshots <DIR>` | Also save full-page pictures of every page. Turns `--phone` on. |
 
 A real run on the demo site (trimmed):
 
@@ -107,7 +109,7 @@ If the browser cannot be found, the command line prints `warning: …` with the 
 6. **Links that only exist in the rendered page are added to the crawl queue**, so pages linked only by JavaScript navigation are discovered too.
 7. When the crawl ends or you click **Stop**, the browser and every process it started are closed and its temporary profile is deleted.
 
-Images are switched off in the rendering browser (they do not change the page structure and would waste bandwidth), and the browser window size is 1366 × 900 pixels.
+Images are switched off in the rendering browser (they do not change the page structure and would waste bandwidth) unless you use `--phone` or `--screenshots`, and the browser window size is 1366 × 900 pixels.
 
 Findings from rendering appear in the Overview while the crawl is still running:
 
@@ -179,6 +181,24 @@ The comparison checks (the first six) only compare an internal page that answere
 
 The three browser-measured accessibility checks (**Low Text Contrast**, **No Visible Keyboard Focus**, **Click Handlers Not Reachable by Keyboard**) are in the **Accessibility** category and are explained on the [Accessibility and WCAG report](Accessibility-and-WCAG-Report) page. A related check that works *without* rendering, **Content Invisible to AI Crawlers Without JavaScript** (`ai.js_only_content`), estimates from the raw HTML alone when a page probably needs JavaScript; see [AI search readiness](AI-Search-Readiness).
 
+## Phone layout and screenshots
+
+`--phone`, or **Also check each page on a phone screen** in Spider settings, lays every rendered page out again on a screen 390 pixels wide and adds three checks to the [Mobile](Checks-Reference#mobile) category: pages that scroll sideways, links and buttons too small to tap, and mostly small text. The **Rendered** tab names the elements.
+
+`--screenshots <DIR>` does the same and also saves two pictures of every page, from top to bottom: one 1366 pixels wide and one 390 pixels wide.
+
+```
+shouting-toad list urls.txt --screenshots pictures --out report
+```
+
+`pictures/index.csv` has one row per page with its address, its final address and the two picture files. A picture that could not be taken leaves its column empty.
+
+- Pages are scrolled through first, and pages that scroll inside a box are opened up, so the picture shows all of the page.
+- The browser asks the site for reduced motion, so sections that fade in are normally there. On a site that ignores this, one can still be missing.
+- Pictures stop at 12,000 pixels.
+- Pages that did not answer 200, or that show a bot check, get no picture.
+- Images are loaded, so both options are slower than `--render` alone.
+
 ## In the HTML report and exports
 
 When rendering was on, the [HTML audit report](HTML-Audit-Report) gets a **JavaScript rendering: raw HTML vs rendered** section: how many pages were rendered, totals for **Words in raw HTML**, **Words after rendering**, **Links only after rendering**, **Pages with JS errors** and **Render timeouts**, and a table of up to 25 **Pages that depend most on JavaScript** (raw words, rendered words, JS-only links), sorted by the number of words added by JavaScript.
@@ -186,6 +206,8 @@ When rendering was on, the [HTML audit report](HTML-Audit-Report) gets a **JavaS
 ![The JavaScript rendering section of the HTML report for the quotes crawl](images/javascript-rendering-11-html-report-section.png)
 
 **internal.csv** (**Export → All URLs (internal.csv)…**, and the command-line output) has three columns filled from rendering: **Rendered Word Count**, **JS-only Links** (links found only after rendering) and **JS Errors** (number of errors logged). They are empty for pages that were not rendered.
+
+**render_details.csv** lists what each check on a rendered page found: the elements with low contrast, without visible focus or out of reach of the keyboard, the JavaScript errors, and the phone layout problems.
 
 The rendered data is also saved in the `.shoutingtoad` crawl file, so the Rendered tab and the Rendering checks work again when you reopen the crawl later.
 

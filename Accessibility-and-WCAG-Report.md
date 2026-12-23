@@ -1,6 +1,6 @@
 ShoutingToad checks every crawled page for common accessibility barriers, such as images without alt text, form fields without labels, missing page language and low text contrast, and turns the results into an **accessibility starter report** mapped to the WCAG 2.2 success criteria. The report helps you find problems early and prioritise fixes, and gives a starting point for work under the European Accessibility Act (EAA).
 
-> **Read this first:** automated testing finds only part of the accessibility barriers on a site. ShoutingToad relates its checks to **16 of the 55** WCAG 2.2 Level A and AA success criteria, and even those 16 are only partly covered. A page with no failures here is not therefore accessible or compliant. The report says the same thing in a yellow box at the top, and it is not a conformance or legal compliance statement.
+> **Read this first:** automated testing finds only part of the accessibility barriers on a site. ShoutingToad relates its checks to **17 of the 55** WCAG 2.2 Level A and AA success criteria, and even those 17 are only partly covered. A page with no failures here is not therefore accessible or compliant. The report says the same thing in a yellow box at the top, and it is not a conformance or legal compliance statement.
 
 ## Why accessibility matters for SEO and UX
 
@@ -76,7 +76,7 @@ Open `accessibility.html` in any browser. It is a single self-contained file (no
 
 1. **Title and summary line**: the start URL, the date the report was created, and how many HTML pages were tested.
 2. **The honest note**: *Automated testing covers only part of WCAG. Manual testing is required.*, followed by what automated testing cannot check (keyboard use, screen readers, zoom and reflow, content meaning, forms and errors, captions and media).
-3. **EAA paragraph**: the EAA refers to the harmonised standard EN 301 549, whose web requirements are the WCAG Level A and AA success criteria. It states how many criteria the tool relates checks to (16 of 55; the other 39 cannot be checked by this tool at all) and how many of those have failures (**5 of the 16** here).
+3. **EAA paragraph**: the EAA refers to the harmonised standard EN 301 549, whose web requirements are the WCAG Level A and AA success criteria. It states how many criteria the tool relates checks to (17 of 55; the other 38 cannot be checked by this tool at all) and how many of those have failures (**5 of the 16** in this example, made with an older version).
 4. **Rendering note**: whether contrast (1.4.3), visible keyboard focus (2.4.7) and mouse-only click handlers (2.1.1) were measured in a real browser. Without rendering it says they were not measured and tells you to turn rendering on in Spider settings (or `--render`).
 
 ### Success criteria with automated checks
@@ -144,7 +144,7 @@ A failed check is **evidence of a problem** under a criterion; passing it does n
 | 1.4.2 Audio Control | A | Autoplaying Media With Sound |
 | 1.4.3 Contrast (Minimum) | AA | Low Text Contrast *(rendering)* |
 | 1.4.4 Resize Text | AA | Zoom Disabled |
-| 1.4.10 Reflow | AA | Missing Viewport, Viewport Not Device Width |
+| 1.4.10 Reflow | AA | Missing Viewport, Viewport Not Device Width, Page Scrolls Sideways on a Phone *(`--phone`)* |
 | 2.1.1 Keyboard | A | Click Handlers Not Reachable by Keyboard *(rendering)* |
 | 2.2.1 Timing Adjustable | A | Meta Refresh Redirect, Meta Refresh Page Reload |
 | 2.4.1 Bypass Blocks | A | Missing Main Landmark |
@@ -152,10 +152,11 @@ A failed check is **evidence of a problem** under a criterion; passing it does n
 | 2.4.3 Focus Order | A | Positive Tabindex |
 | 2.4.4 Link Purpose (In Context) | A | Image Links Without Alt Text, Links Without Discernible Text, Non-Descriptive Anchor Text |
 | 2.4.7 Focus Visible | AA | No Visible Keyboard Focus *(rendering)* |
+| 2.5.8 Target Size (Minimum) | AA | Tap Targets Too Small on a Phone *(`--phone`)* |
 | 3.1.1 Language of Page | A | Missing HTML Lang, Invalid HTML Lang |
 | 4.1.2 Name, Role, Value | A | Form Fields Without Labels, Body Hidden From Assistive Technology, Links Without Discernible Text, Buttons Without Accessible Name, Iframes Without Title |
 
-WCAG 2.2 has 55 Level A and AA success criteria (4.1.1 Parsing is obsolete in WCAG 2.2 and not counted). The 39 not listed, for example error identification in forms, consistent navigation, audio descriptions, text spacing or target size, need checks a crawler cannot do reliably, or human judgement.
+WCAG 2.2 has 55 Level A and AA success criteria (4.1.1 Parsing is obsolete in WCAG 2.2 and not counted). The 38 not listed, for example error identification in forms, consistent navigation, audio descriptions or text spacing, need checks a crawler cannot do reliably, or human judgement.
 
 ## The European Accessibility Act in short
 
@@ -165,7 +166,7 @@ WCAG 2.2 has 55 Level A and AA success criteria (4.1.1 Parsing is obsolete in WC
 
 ## Limitations
 
-- **Only part of WCAG.** 16 of 55 Level A/AA criteria have related checks, and each is only partly covered: for example 1.1.1 checks that alt text exists and is not obviously generic, not that it describes the image well.
+- **Only part of WCAG.** 17 of 55 Level A/AA criteria have related checks, and each is only partly covered: for example 1.1.1 checks that alt text exists and is not obviously generic, not that it describes the image well.
 - **Rendering-only checks.** Contrast, visible focus and keyboard access to click handlers need [JavaScript rendering](JavaScript-Rendering). Contrast over images and gradients is not measured; only the first 15 Tab stops of each page are probed; handlers delegated to the page root are not detected.
 - **One state per page.** Pages are tested as they load, without logging in, opening menus, filling in forms or interacting with widgets.
 - **Crawled pages only.** Pages the crawler did not reach (behind logins, blocked by robots.txt, excluded by your settings) are not tested.

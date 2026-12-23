@@ -14,7 +14,7 @@ Start ShoutingToad from the Start menu, the desktop shortcut, Applications (macO
    - **Audit a list of URLs…** opens [List mode](List-Mode), for checking only the URLs you paste in.
    - **Open a saved crawl…** opens a `.shoutingtoad` file you saved earlier.
    - **Spider settings…** opens the crawl settings (limits, speed, user agent and more; see [Spider settings](Spider-Settings)).
-   - **Browse all checks…** lists all 477 checks with their explanations (see [Checks reference](Checks-Reference)).
+   - **Browse all checks…** lists all 480 checks with their explanations (see [Checks reference](Checks-Reference)).
 4. **Respect robots.txt.** Ticked by default: URLs that the site's robots.txt disallows are not fetched and are listed as blocked. Leave it ticked unless you own the site or have permission to audit it.
 
 ## 2. Type the website address
@@ -73,7 +73,7 @@ The "*N of M URLs*" counter next to the filter box goes up as pages are fetched.
   ![Paused crawl: the Resume button and the Paused status](images/quick-start-05-paused.png)
 
 - **Resume** carries on from where the crawl paused.
-- **Stop** ends the crawl for good. The results so far are kept and fully audited, the status bar says **Stopped** and a message such as *"Crawl stopped: 130 URLs audited against 477 checks"* appears. You cannot continue a stopped crawl; clicking **Start** begins a new crawl from scratch.
+- **Stop** ends the crawl for good. The results so far are kept and fully audited, the status bar says **Stopped** and a message such as *"Crawl stopped: 130 URLs audited against 480 checks"* appears. You cannot continue a stopped crawl; clicking **Start** begins a new crawl from scratch.
 
   ![Stopped crawl: the Stopped status, the summary message and the Start and Clear buttons available again](images/quick-start-06-stopped.png)
 
@@ -85,7 +85,7 @@ When there is nothing left to fetch, the crawl ends on its own.
 
 ![A completed crawl with the Complete status and summary message, the health score card and the Issues panel](images/quick-start-08-crawl-complete.png)
 
-1. The status bar says **Complete** and, for a few seconds, shows a green message such as *"Crawl finished: 151 URLs audited against 477 checks"*. (After **Stop** it reads *"Crawl stopped: …"* instead.)
+1. The status bar says **Complete** and, for a few seconds, shows a green message such as *"Crawl finished: 151 URLs audited against 480 checks"*. (After **Stop** it reads *"Crawl stopped: …"* instead.)
 2. The **Health score** summarises the site's state from 0 to 100 (green from 85, amber from 60, red below). How it is calculated is explained in [Overview dashboard](Overview-Dashboard#health-score).
 3. The **Issues panel** lists every check that found something, grouped into categories.
 4. **Top findings** lists the most important problems first.

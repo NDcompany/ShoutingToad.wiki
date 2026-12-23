@@ -1,4 +1,4 @@
-This page lists **every one of the 477 built-in checks** in ShoutingToad SEO Spider: what each one means and how to fix it. The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more; this is the full list behind that promise, in 30 categories.
+This page lists **every one of the 480 built-in checks** in ShoutingToad SEO Spider: what each one means and how to fix it. The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more; this is the full list behind that promise, in 30 categories.
 
 The tables below are generated from the app itself (`shouting-toad checks`), so names, types, priorities, descriptions and fixes are exactly what you see in the app, the reports and the CSV exports.
 
@@ -45,11 +45,11 @@ response.internal_blocked_robots,Response Codes,Internal Blocked by Robots.txt,W
 
 You don't need this page open to look up a check: the app has the same list built in.
 
-1. Click **Help → All 477 checks…** (or **Browse all checks…** on the welcome screen when no crawl is open).
+1. Click **Help → All 480 checks…** (or **Browse all checks…** on the welcome screen when no crawl is open).
 
    ![The Help menu with "All 474 checks…" highlighted](images/checks-reference-01-help-menu.png)
 
-2. The **All 477 checks** window opens.
+2. The **All 480 checks** window opens.
 
    ![The All checks dialog](images/checks-reference-02-all-checks-dialog.png)
 
@@ -81,7 +81,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Category index
 
-477 checks in 30 categories: 149 Issues, 226 Warnings, 102 Opportunities.
+480 checks in 30 categories: 150 Issues, 228 Warnings, 102 Opportunities.
 
 | Category | Checks | Issues | Warnings | Opportunities |
 | --- | ---: | ---: | ---: | ---: |
@@ -108,7 +108,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 | [Links](#links) | 22 | 2 | 16 | 4 |
 | [Resources](#resources) | 11 | 2 | 4 | 5 |
 | [Performance](#performance) | 18 | 2 | 3 | 13 |
-| [Mobile](#mobile) | 7 | 3 | 2 | 2 |
+| [Mobile](#mobile) | 10 | 4 | 4 | 2 |
 | [Accessibility](#accessibility) | 16 | 2 | 12 | 2 |
 | [Validation](#validation) | 12 | 3 | 8 | 1 |
 | [AMP](#amp) | 3 | 2 | 1 | 0 |
@@ -734,7 +734,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Mobile
 
-7 checks.  
+10 checks. The last three are measured in the browser, so they need [`--phone`](JavaScript-Rendering#phone-layout-and-screenshots).
 
 | Check | Type | Priority | What it means | How to fix |
 | --- | --- | --- | --- | --- |
@@ -745,6 +745,9 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 | **Uses Frames**<br>`mobile.frames` | Issue | Medium | Framesets are obsolete, poorly indexed and unusable on mobile. | Rebuild the page without frames. |
 | **Missing Apple Touch Icon**<br>`mobile.no_touch_icon` | Opportunity | Low | No apple-touch-icon, so home-screen shortcuts on iOS use a screenshot. | Add a 180×180 apple-touch-icon. |
 | **Missing Favicon**<br>`mobile.no_favicon` | Opportunity | Low | No favicon link. Google shows favicons beside mobile results. | Add a favicon of at least 48×48 pixels. |
+| **Page Scrolls Sideways on a Phone**<br>`mobile.scrolls_sideways` | Issue | Medium | On a screen 390 pixels wide, part of the page is wider than the screen, so visitors have to scroll sideways or the page is shown smaller. Measured in the rendered page. Tables and other parts that scroll in a box of their own are not counted. | Let wide images, tables, embeds and long words shrink or wrap (max-width:100%, overflow-x:auto on a box around tables, overflow-wrap:anywhere). The inspector lists the elements that reach past the screen. |
+| **Tap Targets Too Small on a Phone**<br>`mobile.small_tap_targets` | Warning | Low | Links, buttons or fields smaller than 24 by 24 pixels with another one too close, on a screen 390 pixels wide, so people tap the wrong one (WCAG 2.5.8). Links inside a sentence and standard checkboxes are not counted. | Add padding until each one is at least 24 by 24 pixels, or leave more room between them. |
+| **Small Text on a Phone**<br>`mobile.small_text` | Warning | Low | More than 40% of the visible text is smaller than 12 pixels on a screen 390 pixels wide, so people have to zoom in to read it. | Use at least 16 pixels for body text and 12 pixels for small print. |
 
 [Back to the category index](#category-index)
 
