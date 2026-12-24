@@ -196,7 +196,8 @@ shouting-toad list urls.txt --screenshots pictures --out report
 - Pages are scrolled through first, and pages that scroll inside a box are opened up, so the picture shows all of the page.
 - The browser asks the site for reduced motion, so sections that fade in are normally there. On a site that ignores this, one can still be missing.
 - Pictures stop at 12,000 pixels.
-- On a site that rebuilds its page after the screen size changes, a phone picture can sometimes show only the first screen. Take that page again.
+- In 1.3.0, a phone picture could show only the first screen on a site that rebuilds its page after the screen size changes, and a picture could be missing when several pages were open at once. Update to 1.3.1.
+- Pages take turns for their pictures, so more tabs (`--render-tabs`) do not make this part faster.
 - Pages that did not answer 200, or that show a bot check, get no picture.
 - Images are loaded, so both options are slower than `--render` alone.
 
