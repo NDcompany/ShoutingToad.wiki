@@ -1,4 +1,4 @@
-This page lists **every one of the 480 built-in checks** in ShoutingToad SEO Spider: what each one means and how to fix it. The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more; this is the full list behind that promise, in 30 categories.
+This page lists **every one of the 484 built-in checks** in ShoutingToad SEO Spider: what each one means and how to fix it. The ShoutingToad SEO Spider is a website crawler that audits your site for over 300 SEO issues to help improve both SEO, and UX and more; this is the full list behind that promise, in 30 categories.
 
 The tables below are generated from the app itself (`shouting-toad checks`), so names, types, priorities, descriptions and fixes are exactly what you see in the app, the reports and the CSV exports.
 
@@ -45,11 +45,11 @@ response.internal_blocked_robots,Response Codes,Internal Blocked by Robots.txt,W
 
 You don't need this page open to look up a check: the app has the same list built in.
 
-1. Click **Help → All 480 checks…** (or **Browse all checks…** on the welcome screen when no crawl is open).
+1. Click **Help → All 484 checks…** (or **Browse all checks…** on the welcome screen when no crawl is open).
 
    ![The Help menu with "All 474 checks…" highlighted](images/checks-reference-01-help-menu.png)
 
-2. The **All 480 checks** window opens.
+2. The **All 484 checks** window opens.
 
    ![The All checks dialog](images/checks-reference-02-all-checks-dialog.png)
 
@@ -81,7 +81,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Category index
 
-480 checks in 30 categories: 150 Issues, 228 Warnings, 102 Opportunities.
+484 checks in 30 categories: 151 Issues, 230 Warnings, 103 Opportunities.
 
 | Category | Checks | Issues | Warnings | Opportunities |
 | --- | ---: | ---: | ---: | ---: |
@@ -107,9 +107,9 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 | [Social](#social) | 13 | 0 | 6 | 7 |
 | [Links](#links) | 22 | 2 | 16 | 4 |
 | [Resources](#resources) | 11 | 2 | 4 | 5 |
-| [Performance](#performance) | 18 | 2 | 3 | 13 |
+| [Performance](#performance) | 21 | 2 | 5 | 14 |
 | [Mobile](#mobile) | 10 | 4 | 4 | 2 |
-| [Accessibility](#accessibility) | 16 | 2 | 12 | 2 |
+| [Accessibility](#accessibility) | 17 | 3 | 12 | 2 |
 | [Validation](#validation) | 12 | 3 | 8 | 1 |
 | [AMP](#amp) | 3 | 2 | 1 | 0 |
 | [AI Search](#ai-search) | 9 | 2 | 5 | 2 |
@@ -707,7 +707,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Performance
 
-18 checks.  
+21 checks. The last three are measured in the browser, so they need [`--phone`](JavaScript-Rendering#how-the-page-loads).  
 
 | Check | Type | Priority | What it means | How to fix |
 | --- | --- | --- | --- | --- |
@@ -729,6 +729,9 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 | **Page Weight Over 3 MB**<br>`performance.page_weight` | Warning | Medium | The HTML plus measured images, CSS and scripts exceed 3 MB, which is slow on mobile networks. | Compress images, trim scripts and lazy-load media. |
 | **JavaScript File Over 500 KB**<br>`performance.large_js` | Opportunity | Medium | Large script files take long to download, parse and run. | Split the bundle, tree-shake and minify. |
 | **CSS File Over 200 KB**<br>`performance.large_css` | Opportunity | Low | Large stylesheets delay first paint. | Remove unused CSS and split per page. |
+| **Content Moves While the Page Loads**<br>`performance.layout_shift` | Warning | Medium | Parts of the page moved while it loaded on a desktop screen (CLS above 0.1), so people lose their place or click the wrong thing. Measured once in the browser on this computer; Google uses the values of real visitors. | Set width and height on images, embeds and ads, keep room for anything added later, and load fonts so that they do not change the size of the text. The inspector lists what moved. |
+| **Largest Image Loads Lazily**<br>`performance.lcp_lazy` | Warning | Medium | The largest thing on the first screen is an image with loading="lazy", so the browser waits until the layout is ready before it asks for the image. That delays Largest Contentful Paint. | Remove loading="lazy" from images on the first screen and give the largest one fetchpriority="high". |
+| **Largest Image Is a CSS Background**<br>`performance.lcp_background` | Opportunity | Low | The largest thing on the first screen is a CSS background image. The browser finds it only after the stylesheet has arrived, which delays Largest Contentful Paint. | Use an &lt;img&gt; element, or add &lt;link rel="preload" as="image" fetchpriority="high"&gt; for the image. |
 
 [Back to the category index](#category-index)
 
@@ -753,7 +756,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 
 ## Accessibility
 
-16 checks. *Low Text Contrast*, *No Visible Keyboard Focus* and *Click Handlers Not Reachable by Keyboard* are measured in the browser, so they need [JavaScript rendering](JavaScript-Rendering). See also [Accessibility and WCAG report](Accessibility-and-WCAG-Report). 
+17 checks. The last one needs [`--axe`](JavaScript-Rendering#axe-core). *Low Text Contrast*, *No Visible Keyboard Focus* and *Click Handlers Not Reachable by Keyboard* are measured in the browser, so they need [JavaScript rendering](JavaScript-Rendering). See also [Accessibility and WCAG report](Accessibility-and-WCAG-Report). 
 
 | Check | Type | Priority | What it means | How to fix |
 | --- | --- | --- | --- | --- |
@@ -773,6 +776,7 @@ To see which checks found something on *your* site, use the [Issues panel](Issue
 | **Low Text Contrast**<br>`a11y.low_contrast` | Issue | Medium | Text whose colour contrast with its background is below the WCAG 1.4.3 (AA) minimum: 4.5:1, or 3:1 for large text. Measured from computed styles in the rendered page; text over images or gradients is skipped, not guessed. | Darken the text or lighten the background until it reaches the minimum ratio. The inspector lists the colours and ratios. |
 | **No Visible Keyboard Focus**<br>`a11y.focus_not_visible` | Warning | Medium | Elements reached with the Tab key that look the same focused and unfocused (no outline, shadow, colour or position change), often from outline:none. Keyboard users cannot see where they are (WCAG 2.4.7). | Keep or add a clear :focus-visible style, such as an outline, on links, buttons and form fields. |
 | **Click Handlers Not Reachable by Keyboard**<br>`a11y.click_not_keyboard` | Warning | Medium | Elements such as &lt;div&gt; or &lt;span&gt; with mouse click handlers that cannot get keyboard focus, so keyboard and switch users cannot use them (WCAG 2.1.1). Handlers delegated to the page root are not detected. | Use a &lt;button&gt; or &lt;a href&gt; instead, or add tabindex="0", a role and key handlers. |
+| **WCAG Rules Failed in axe-core**<br>`a11y.axe` | Issue | Medium | axe-core, the open-source accessibility engine by Deque Systems, found elements that break its rules for WCAG 2.2 level A or AA: ARIA roles and attributes, names of controls, form labels, lists, tables, frames and more. Some of its rules overlap with other checks here. Contrast has its own check. | The inspector and render_details.csv list each rule, how serious it is and the first elements. Every rule is explained at dequeuniversity.com/rules/axe. |
 
 [Back to the category index](#category-index)
 

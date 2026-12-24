@@ -1,4 +1,4 @@
-ShoutingToad is a desktop app and a command-line tool in one program. Run it without arguments and the window opens; run it with a command such as `crawl` and it works headless in the terminal: it crawls, audits with all 480 checks and writes the reports to a folder. Use the command line for scheduled audits, CI pipelines ([CI and GitHub Actions](CI-and-GitHub-Actions)), servers without a screen and scripts.
+ShoutingToad is a desktop app and a command-line tool in one program. Run it without arguments and the window opens; run it with a command such as `crawl` and it works headless in the terminal: it crawls, audits with all 484 checks and writes the reports to a folder. Use the command line for scheduled audits, CI pipelines ([CI and GitHub Actions](CI-and-GitHub-Actions)), servers without a screen and scripts.
 
 All examples on this page are real runs against `https://books.toscrape.com/`, a public practice site made for crawler testing, and the demo crawl files. Long outputs are trimmed with `...` and long folder paths are shortened.
 
@@ -22,7 +22,7 @@ In Command Prompt and PowerShell, just type `shouting-toad …` (with the folder
 
 ```console
 PS> shouting-toad --version
-shouting-toad 1.3.1
+shouting-toad 1.4.0
 PS> shouting-toad crawl
 error: crawl needs a URL
 PS> $LASTEXITCODE
@@ -92,7 +92,7 @@ error: --fail-on-new needs --baseline <previous.shoutingtoad>
 
 ```console
 $ shouting-toad --version
-shouting-toad 1.3.1
+shouting-toad 1.4.0
 $ shouting-toad --help
 ShoutingToad SEO Spider: crawls a website and audits it for over 300 SEO and UX issues.
 
@@ -137,7 +137,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 51 URLs in 14.7s (3 URLs/s). Health score: 73/100
 Audit took 0.0s, writing reports took 0.1s
-4 issues, 14 warnings, 22 opportunities (480 checks run)
+4 issues, 14 warnings, 22 opportunities (484 checks run)
   [Issue       High  ] Security: Mixed Content                                     50 URLs
   [Issue       High  ] Content: Exact Duplicate                                     2 URLs
   [Issue       High  ] Security: HTTP Version Not Redirected to HTTPS               1 URLs
@@ -216,7 +216,8 @@ Every option of the [Spider settings](Spider-Settings) dialog has a flag, except
 | `--render` | off | Render pages with the Chrome or Edge installed on this computer (compares raw and rendered HTML; adds contrast and focus checks) |
 | `--chrome <PATH>` | detect | Browser to render with; also turns on `--render` |
 | `--render-tabs <N>` | 4 | Browser tabs rendering at once (1 to 16, never more than `--threads`) |
-| `--phone` | off | Also check every page on a phone screen; loads images; turns on `--render` |
+| `--phone` | off | Also check every page on a phone screen, and how it loads; loads images; turns on `--render` |
+| `--axe` | off | Also run the WCAG A and AA rules of axe-core on every page; turns on `--render` |
 | `--screenshots <DIR>` | none | Also save a full-page desktop and phone picture of every page in this folder; turns on `--phone` |
 | `--crux-key <KEY>` | `CRUX_API_KEY` | Google API key for Chrome UX Report field data (Core Web Vitals). Never written to disk |
 | `--crux-max-urls <N>` | 500 | Indexable URLs to query in CrUX besides the origin |
@@ -274,7 +275,7 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 5 URLs in 1.8s (3 URLs/s). Health score: 77/100
 Audit took 0.0s, writing reports took 0.1s
-2 issues, 11 warnings, 20 opportunities (480 checks run)
+2 issues, 11 warnings, 20 opportunities (484 checks run)
   [Issue       High  ] Security: Mixed Content                                      3 URLs
   [Issue       High  ] Response Codes: Internal 404 Not Found                       1 URLs
   ...
@@ -443,7 +444,7 @@ Give at least one export. The result has one row per page, most clicks first: th
 
 ## checks
 
-Prints the full check catalogue as CSV (columns `Issue ID, Category, Issue, Type, Priority, Description, How To Fix`): 480 checks plus the header line. Save it to a file to look up IDs for `--fail-on-check`:
+Prints the full check catalogue as CSV (columns `Issue ID, Category, Issue, Type, Priority, Description, How To Fix`): 484 checks plus the header line. Save it to a file to look up IDs for `--fail-on-check`:
 
 ```console
 $ shouting-toad checks > checks.csv
@@ -587,11 +588,11 @@ Crawling https://books.toscrape.com/ …
 
 Crawled 26 URLs in 5.5s (5 URLs/s). Health score: 72/100
 Audit took 0.0s, writing reports took 0.1s
-4 issues, 14 warnings, 21 opportunities (490 checks run)
+4 issues, 14 warnings, 21 opportunities (494 checks run)
 ...
 ```
 
-480 built-in checks plus 10 rules gives 490 checks. Pass `--rules` several times, or a folder, to load more packs. An invalid pack stops the run with exit code 1 before anything is crawled. Rule IDs work with `--fail-on-check`.
+484 built-in checks plus 10 rules gives 494 checks. Pass `--rules` several times, or a folder, to load more packs. An invalid pack stops the run with exit code 1 before anything is crawled. Rule IDs work with `--fail-on-check`.
 
 ### Schedule a weekly audit
 

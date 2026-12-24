@@ -18,6 +18,7 @@ Thirteen checks read the raw HTML, so they run on every crawl. The three **boxed
 |---|---|---|---|---|
 | **Body Hidden From Assistive Technology** (`a11y.aria_hidden_body`) | Issue, High | `aria-hidden="true"` on `<body>` hides the entire page from screen readers. | Remove `aria-hidden` from the body. | 1.3.1, 4.1.2 |
 | **Low Text Contrast** (`a11y.low_contrast`) *rendering* | Issue, Medium | Text whose colour contrast with its background is below the WCAG 1.4.3 (AA) minimum: 4.5:1, or 3:1 for large text. Measured from the computed styles in the rendered page; text over images or gradients is skipped, not guessed. | Darken the text or lighten the background until it reaches the minimum ratio. The Rendered tab lists the colours and ratios. | 1.4.3 |
+| **WCAG Rules Failed in axe-core** (`a11y.axe`) *`--axe`* | Issue, Medium | axe-core found elements that break its rules for WCAG level A or AA. The report has a table of the rules. See [axe-core](JavaScript-Rendering#axe-core). | The Rendered tab and `render_details.csv` name the rules and elements. | per rule |
 | **Missing HTML Lang** (`a11y.missing_lang`) | Warning, Medium | No `lang` on `<html>`, so screen readers may use the wrong pronunciation. | Add `<html lang="en">` (or the right language). | 3.1.1 |
 | **Invalid HTML Lang** (`a11y.invalid_lang`) | Warning, Medium | The `lang` attribute is not a valid language code. | Use a valid BCP 47 code such as `en` or `en-GB`. | 3.1.1 |
 | **Links Without Discernible Text** (`a11y.links_without_text`) | Warning, Medium | Links with no text or label are announced as just "link". | Give every link text or an `aria-label`. | 2.4.4, 4.1.2 |
@@ -76,7 +77,7 @@ Open `accessibility.html` in any browser. It is a single self-contained file (no
 
 1. **Title and summary line**: the start URL, the date the report was created, and how many HTML pages were tested.
 2. **The honest note**: *Automated testing covers only part of WCAG. Manual testing is required.*, followed by what automated testing cannot check (keyboard use, screen readers, zoom and reflow, content meaning, forms and errors, captions and media).
-3. **EAA paragraph**: the EAA refers to the harmonised standard EN 301 549, whose web requirements are the WCAG Level A and AA success criteria. It states how many criteria the tool relates checks to (17 of 55; the other 38 cannot be checked by this tool at all) and how many of those have failures (**5 of the 16** in this example, made with an older version).
+3. **EAA paragraph**: the EAA refers to the harmonised standard EN 301 549, whose web requirements are the WCAG Level A and AA success criteria. It states how many criteria the tool relates checks to (17 of 55; the other 38 are outside these checks and need manual testing) and how many of those have failures (**5 of the 16** in this example, made with an older version).
 4. **Rendering note**: whether contrast (1.4.3), visible keyboard focus (2.4.7) and mouse-only click handlers (2.1.1) were measured in a real browser. Without rendering it says they were not measured and tells you to turn rendering on in Spider settings (or `--render`).
 
 ### Success criteria with automated checks
@@ -166,7 +167,7 @@ WCAG 2.2 has 55 Level A and AA success criteria (4.1.1 Parsing is obsolete in WC
 
 ## Limitations
 
-- **Only part of WCAG.** 17 of 55 Level A/AA criteria have related checks, and each is only partly covered: for example 1.1.1 checks that alt text exists and is not obviously generic, not that it describes the image well.
+- **Only part of WCAG.** 17 of 55 Level A/AA criteria have related checks (`--axe` adds rules for a few more), and each is only partly covered: for example 1.1.1 checks that alt text exists and is not obviously generic, not that it describes the image well.
 - **Rendering-only checks.** Contrast, visible focus and keyboard access to click handlers need [JavaScript rendering](JavaScript-Rendering). Contrast over images and gradients is not measured; only the first 15 Tab stops of each page are probed; handlers delegated to the page root are not detected.
 - **One state per page.** Pages are tested as they load, without logging in, opening menus, filling in forms or interacting with widgets.
 - **Crawled pages only.** Pages the crawler did not reach (behind logins, blocked by robots.txt, excluded by your settings) are not tested.

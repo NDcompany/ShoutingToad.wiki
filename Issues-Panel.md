@@ -18,7 +18,7 @@ The panel appears as soon as a crawl has data, and stays visible on both the **O
 
 ## Issues, Warnings and Opportunities
 
-Every one of the 480 built-in checks has a **type** and a **priority**.
+Every one of the 484 built-in checks has a **type** and a **priority**.
 
 | Type | Colour | Meaning | Examples |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Tick **All checks** to list every check, including those that found nothing. Che
 
 ![All checks ticked: checks with 0 URLs listed in grey, including Response Codes and Redirects categories](images/issues-panel-03-all-checks.png)
 
-This is useful to confirm that something was tested and passed (for example that there are no broken internal links), or to browse what ShoutingToad checks. Untick it to go back to findings only. For a searchable list of every check with its full explanation, use **Help → All 480 checks…** (see [Checks reference](Checks-Reference)).
+This is useful to confirm that something was tested and passed (for example that there are no broken internal links), or to browse what ShoutingToad checks. Untick it to go back to findings only. For a searchable list of every check with its full explanation, use **Help → All 484 checks…** (see [Checks reference](Checks-Reference)).
 
 ## Collapsing categories
 

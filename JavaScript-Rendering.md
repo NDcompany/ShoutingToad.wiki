@@ -80,7 +80,8 @@ Microsoft Edge comes with Windows 10 and 11, so on most Windows computers render
 | `--render` | Render pages with the Chrome or Edge installed on this computer. |
 | `--chrome <PATH>` | Use this browser executable. Also turns rendering on, so you do not need `--render` as well. |
 | `--render-tabs <N>` | Browser tabs rendering at once (default 4, allowed 1-16, never more than `--threads`). |
-| `--phone` | Also check every page on a phone screen. Turns rendering on. |
+| `--phone` | Also check every page on a phone screen, and how it loads. Turns rendering on. |
+| `--axe` | Also run the accessibility rules of axe-core. Turns rendering on. |
 | `--screenshots <DIR>` | Also save full-page pictures of every page. Turns `--phone` on. |
 
 A real run on the demo site (trimmed):
@@ -183,7 +184,7 @@ The three browser-measured accessibility checks (**Low Text Contrast**, **No Vis
 
 ## Phone layout and screenshots
 
-`--phone`, or **Also check each page on a phone screen** in Spider settings, lays every rendered page out again on a screen 390 pixels wide and adds three checks to the [Mobile](Checks-Reference#mobile) category: pages that scroll sideways, links and buttons too small to tap, and mostly small text. The **Rendered** tab names the elements.
+`--phone`, or **Also check loading and the phone layout** in Spider settings, lays every rendered page out again on a screen 390 pixels wide and adds three checks to the [Mobile](Checks-Reference#mobile) category: pages that scroll sideways, links and buttons too small to tap, and mostly small text. The **Rendered** tab names the elements.
 
 `--screenshots <DIR>` does the same and also saves two pictures of every page, from top to bottom: one 1366 pixels wide and one 390 pixels wide.
 
@@ -200,6 +201,30 @@ shouting-toad list urls.txt --screenshots pictures --out report
 - Pages take turns for their pictures, so more tabs (`--render-tabs`) do not make this part faster.
 - Pages that did not answer 200, or that show a bot check, get no picture.
 - Images are loaded, so both options are slower than `--render` alone.
+
+## How the page loads
+
+`--phone` also looks at how each page loads on a desktop screen and adds three checks to the [Performance](Checks-Reference#performance) category:
+
+- **Content Moves While the Page Loads.** Layout shift (CLS) above 0.1, counted the way Google does: the worst burst of shifts. The **Rendered** tab and `render_details.csv` name the elements that moved, and how far.
+- **Largest Image Loads Lazily.** The largest thing on the first screen (LCP) is an image with `loading="lazy"`.
+- **Largest Image Is a CSS Background.** The browser finds such an image only after the stylesheet.
+
+The **Rendered** tab also shows when the largest element appeared. That time depends on your computer and on the number of tabs, so no check uses it. Layout shift can differ from one visit to the next: a banner may come early once and late the next time. For the values of real visitors, see [Core Web Vitals](Core-Web-Vitals).
+
+## axe-core
+
+`--axe`, or **Also run axe-core's accessibility rules** in Spider settings, runs [axe-core](https://github.com/dequelabs/axe-core) 4.14.1 on every rendered page. It is the open-source accessibility engine by Deque Systems. About 70 rules for WCAG level A and AA look at ARIA roles and attributes, names, forms, lists, tables and frames.
+
+- A page that fails any rule gets the check **WCAG Rules Failed in axe-core**. The **Rendered** tab and `render_details.csv` list each rule with its impact, WCAG criteria and first elements.
+- The [accessibility report](Accessibility-and-WCAG-Report) gets a table of the rules over all pages.
+- Some rules overlap with other checks. Contrast is left to **Low Text Contrast**, which always runs with rendering.
+- Content inside frames is not looked at.
+- It adds up to about 2 seconds a page. Nothing is downloaded: axe-core is part of the program.
+
+```
+shouting-toad list urls.txt --axe --phone --out report
+```
 
 ## In the HTML report and exports
 
