@@ -22,7 +22,7 @@ In Command Prompt and PowerShell, just type `shouting-toad …` (with the folder
 
 ```console
 PS> shouting-toad --version
-shouting-toad 1.4.1
+shouting-toad 1.5.0
 PS> shouting-toad crawl
 error: crawl needs a URL
 PS> $LASTEXITCODE
@@ -58,6 +58,8 @@ In Git Bash, an argument that starts with `/` (such as `--include "/blog/"`) is 
 | `shouting-toad scan URL [--json]` | Takes a quick look at one site without writing report files |
 | `shouting-toad export-bundles CRAWL --out DIR` | Writes one compact JSON file per page of a saved crawl |
 | `shouting-toad page-data CRAWL --gsc Pages.csv` | Joins page exports from Search Console, GA4 and Bing to a saved crawl |
+| `shouting-toad alt-text CRAWL` | Suggests [descriptions for pictures](Picture-Descriptions-and-AI-Labels) that have none |
+| `shouting-toad check-sources URL-or-FILE` | Looks up the [quotes and numbers](Checking-Sources) of a text on the pages it links to |
 | `shouting-toad wayback list\|history\|download\|relink` | Works with [archived pages](Archived-Pages) |
 | `shouting-toad checks` | Prints every check as CSV |
 | `shouting-toad rules validate PATH…` | Checks rule pack files |
@@ -92,7 +94,7 @@ error: --fail-on-new needs --baseline <previous.shoutingtoad>
 
 ```console
 $ shouting-toad --version
-shouting-toad 1.4.1
+shouting-toad 1.5.0
 $ shouting-toad --help
 ShoutingToad SEO Spider: crawls a website and audits it for over 300 SEO and UX issues.
 
@@ -218,6 +220,7 @@ Every option of the [Spider settings](Spider-Settings) dialog has a flag, except
 | `--render-tabs <N>` | 4 | Browser tabs rendering at once (1 to 16, never more than `--threads`) |
 | `--phone` | off | Also check every page on a phone screen, and how it loads; loads images; turns on `--render` |
 | `--axe` | off | Also run the WCAG A and AA rules of axe-core on every page; turns on `--render` |
+| `--ai-labels` | off | Download every picture and read whether it says it was [made or edited with AI](Picture-Descriptions-and-AI-Labels#ai-labels) |
 | `--screenshots <DIR>` | none | Also save a full-page desktop and phone picture of every page in this folder; turns on `--phone` |
 | `--crux-key <KEY>` | `CRUX_API_KEY` | Google API key for Chrome UX Report field data (Core Web Vitals). Never written to disk |
 | `--crux-max-urls <N>` | 500 | Indexable URLs to query in CrUX besides the origin |

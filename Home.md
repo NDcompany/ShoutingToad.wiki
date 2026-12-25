@@ -44,6 +44,8 @@ This wiki is the complete user guide. It covers every menu, dialog, option and c
 | [Core Web Vitals](Core-Web-Vitals) | Real-user LCP, INP and CLS from the Chrome UX Report |
 | [AI search readiness](AI-Search-Readiness) | What ChatGPT, Claude, Perplexity and other AI crawlers can really fetch |
 | [AI title and description writer](AI-Title-and-Description-Writer) | Suggested titles and meta descriptions, offline or with your own AI provider |
+| [Picture descriptions and AI labels](Picture-Descriptions-and-AI-Labels) | Suggested alt text, and which pictures say they were made with AI |
+| [Checking sources](Checking-Sources) | Whether an article's quotes and numbers are on the pages it links to |
 | [Internal link finder](Internal-Link-Finder) | Pages that mention a topic but don't link to it |
 | [Comparing crawls](Comparing-Crawls) | What changed between two crawls: new, fixed and changed findings |
 | [Site migration](Site-Migration) | Map old URLs to new ones, export redirect rules, then validate them after launch |

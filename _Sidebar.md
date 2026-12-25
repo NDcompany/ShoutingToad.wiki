@@ -28,6 +28,8 @@
 - [Core Web Vitals](Core-Web-Vitals)
 - [AI search readiness](AI-Search-Readiness)
 - [AI title and description writer](AI-Title-and-Description-Writer)
+- [Picture descriptions and AI labels](Picture-Descriptions-and-AI-Labels)
+- [Checking sources](Checking-Sources)
 - [Internal link finder](Internal-Link-Finder)
 - [Comparing crawls](Comparing-Crawls)
 - [Site migration](Site-Migration)
