@@ -22,7 +22,7 @@ In Command Prompt and PowerShell, just type `shouting-toad …` (with the folder
 
 ```console
 PS> shouting-toad --version
-shouting-toad 1.5.0
+shouting-toad 1.5.1
 PS> shouting-toad crawl
 error: crawl needs a URL
 PS> $LASTEXITCODE
@@ -94,7 +94,7 @@ error: --fail-on-new needs --baseline <previous.shoutingtoad>
 
 ```console
 $ shouting-toad --version
-shouting-toad 1.5.0
+shouting-toad 1.5.1
 $ shouting-toad --help
 ShoutingToad SEO Spider: crawls a website and audits it for over 300 SEO and UX issues.
 

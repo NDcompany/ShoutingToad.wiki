@@ -12,7 +12,7 @@ It takes web addresses and saved HTML files. No AI is used, and nothing is sent 
 - Every sentence with a link to **another site**. Links within your own site are not sources.
 - **Quotes** of three words or more. Capitals, punctuation and the style of the quote marks make no difference. A quote with `...` or `[...]` in it is checked in parts.
 - **Numbers**: percentages, amounts and counts. Years, dates, versions and bare numbers below 10 are left out. "1.5 million", "1.5M" and "1,500,000" are the same.
-- A sentence that only names its source, such as "Source: the 2026 report", stands for the sentence before it.
+- A sentence that only names its source, such as "Source: the 2026 report", stands for the sentence before it. If the sentence before that one has a link too, both pages are read.
 - When a sentence has several links, it is enough that one of the pages has it.
 
 Menus, headers, footers and forms are skipped.

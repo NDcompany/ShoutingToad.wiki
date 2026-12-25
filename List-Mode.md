@@ -15,7 +15,7 @@
 | Starting point | One start URL | Every URL in your list (depth 0) |
 | Follows links to find more pages | Yes, up to **Max crawl depth** | No |
 | Follows canonical, hreflang, pagination and AMP links | Yes | No |
-| Follows redirects | Yes | Yes: the target of a redirect is fetched too, so you can see where it ends |
+| Follows redirects | Yes | Yes: the target of a redirect is fetched too, so you can see where it ends. A target on another site is only checked for being there, not read |
 | Checks images, CSS and JavaScript on the pages | If ticked in Spider settings | If ticked in Spider settings |
 | Checks external links on the pages | If ticked in Spider settings | If ticked in Spider settings |
 | Downloads and audits robots.txt | Yes | Yes, and obeys it if **Respect robots.txt** is ticked |

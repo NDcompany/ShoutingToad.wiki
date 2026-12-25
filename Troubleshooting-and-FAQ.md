@@ -114,6 +114,18 @@ Fix: install Chrome or Edge, or type the full path of the browser's program file
 
 URLs that don't answer are recorded with status 0 and one of these reasons: **Timeout**, **SSL/TLS error**, **Connection failed** or **Request failed**, with the technical detail after a colon. They appear as *Internal No Response: Timeout*, *Connection Failed*, *SSL/TLS Error* or *Other Error*. An SSL/TLS error usually means an expired or misconfigured certificate, which visitors' browsers will also complain about. For timeouts, raise **Request timeout (s)** or lower **Threads**.
 
+### Large pages with a wrong word count and no headings (before 1.5.1)
+
+Up to version 1.5.0, a page whose download broke off was treated as whole, with the status "200 OK". It happened mostly when a crawl read several large pages from one server that sends empty HTTP/2 frames, as Google's servers do. Since 1.5.1 such pages arrive whole, and any other download that breaks off is tried again. If it breaks off twice, the status says "download broke off, page incomplete".
+
+To find such pages in an older crawl, open `internal.csv` and look for rows where all of this is true:
+
+- **Status Code** is 200 and **Content Encoding** is not empty
+- **Size (Bytes)** and **Transferred (Bytes)** are the same
+- **Word Count** is above 0
+
+Look at a few before you count them: a server that labels its pages wrongly gives the same picture. Crawl those pages again with the newest version. Rows with 0 words are something else: pages that were only checked for being there.
+
 ## Installing and starting
 
 ### Windows SmartScreen says the app is unrecognised
